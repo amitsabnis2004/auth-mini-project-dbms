@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - User Authentication System{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-cogs text-danger me-2"></i>
+                Admin Panel
+            </h2>
+            <span class="badge bg-danger fs-6">Admin Access</span>
+        </div>
+        
+        <!-- User Management -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-users me-2"></i>User Management
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                    {% if user.id == current_user.id %}
+                                    <small class="text-muted">(You)</small>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'danger' if user.role.value == 'admin' else 'success' if user.role.value == 'student' else 'secondary' }}">
+                                        {{ user.role.value.title() }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if user.is_active else 'danger' }}">
+                                        {{ 'Active' if user.is_active else 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{{ url_for('edit_user', user_id=user.id) }}" 
+                                           class="btn btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        {% if user.id != current_user.id %}
+                                        <a href="{{ url_for('toggle_user_status', user_id=user.id) }}" 
+                                           class="btn btn-outline-{{ 'danger' if user.is_active else 'success' }}"
+                                           onclick="return confirm('Are you sure?')">
+                                            <i class="fas fa-{{ 'ban' if user.is_active else 'check' }}"></i>
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Login Attempts -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Recent Login Attempts
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>IP Address</th>
+                                <th>Result</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attempt in login_attempts %}
+                            <tr>
+                                <td>{{ attempt.username }}</td>
+                                <td><code>{{ attempt.ip_address }}</code></td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if attempt.successful else 'danger' }}">
+                                        {{ 'Success' if attempt.successful else 'Failed' }}
+                                    </span>
+                                </td>
+                                <td>{{ attempt.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Access -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-code me-2"></i>API Access
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>As an admin, you have access to the system API endpoints:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Available Endpoints:</h6>
+                        <ul class="list-unstyled">
+                            <li><code>GET /api/users</code> - List all users</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Quick Test:</h6>
+                        <button class="btn btn-outline-info btn-sm" onclick="testAPI()">
+                            <i class="fas fa-play me-1"></i>Test Users API
+                        </button>
+                        <div id="api-result" class="mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function testAPI() {
+    try {
+        const response = await fetch('/api/users');
+        const data = await response.json();
+        document.getElementById('api-result').innerHTML = 
+            '<small class="text-success">✓ API working! Found ' + data.length + ' users.</small>';
+    } catch (error) {
+        document.getElementById('api-result').innerHTML = 
+            '<small class="text-danger">✗ API error: ' + error.message + '</small>';
+    }
+}
+</script>
+{% endblock %}

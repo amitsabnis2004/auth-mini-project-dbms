@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Student Area - User Authentication System{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-graduation-cap text-success me-2"></i>
+                Student Area
+            </h2>
+            <span class="badge bg-success fs-6">Student Access</span>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Welcome to the Student Area</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            This area is accessible to users with <strong>Student</strong> or <strong>Admin</strong> roles.
+                            Here you can find student-specific resources and features.
+                        </p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                                        <h6 class="card-title">Course Materials</h6>
+                                        <p class="card-text small">Access your course materials and resources.</p>
+                                        <button class="btn btn-primary btn-sm">View Materials</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card border-success">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                                        <h6 class="card-title">Progress Tracking</h6>
+                                        <p class="card-text small">Monitor your academic progress and achievements.</p>
+                                        <button class="btn btn-success btn-sm">View Progress</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-calendar fa-3x text-info mb-3"></i>
+                                        <h6 class="card-title">Schedule</h6>
+                                        <p class="card-text small">View your class schedule and upcoming events.</p>
+                                        <button class="btn btn-info btn-sm">View Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-comments fa-3x text-warning mb-3"></i>
+                                        <h6 class="card-title">Discussions</h6>
+                                        <p class="card-text small">Participate in class discussions and forums.</p>
+                                        <button class="btn btn-warning btn-sm">Join Discussions</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Quick Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-12 mb-3">
+                                <h4 class="text-primary mb-0">8</h4>
+                                <small class="text-muted">Courses Enrolled</small>
+                            </div>
+                            <div class="col-6">
+                                <h5 class="text-success mb-0">85%</h5>
+                                <small class="text-muted">Avg Grade</small>
+                            </div>
+                            <div class="col-6">
+                                <h5 class="text-info mb-0">24</h5>
+                                <small class="text-muted">Assignments</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Recent Activity</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item mb-2">
+                                <small class="text-muted">2 hours ago</small><br>
+                                <small>Submitted assignment for Database Systems</small>
+                            </div>
+                            <div class="timeline-item mb-2">
+                                <small class="text-muted">1 day ago</small><br>
+                                <small>Joined discussion in Web Development forum</small>
+                            </div>
+                            <div class="timeline-item mb-2">
+                                <small class="text-muted">3 days ago</small><br>
+                                <small>Completed quiz for Data Structures</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Upcoming Deadlines</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item px-0 py-2">
+                                <div class="d-flex justify-content-between">
+                                    <small><strong>Project Report</strong></small>
+                                    <small class="text-danger">Due Tomorrow</small>
+                                </div>
+                                <small class="text-muted">Software Engineering</small>
+                            </div>
+                            <div class="list-group-item px-0 py-2">
+                                <div class="d-flex justify-content-between">
+                                    <small><strong>Midterm Exam</strong></small>
+                                    <small class="text-warning">In 3 days</small>
+                                </div>
+                                <small class="text-muted">Database Management</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - User Authentication System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-circle me-2"></i>
+                    User Profile
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Personal Information</h6>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Username:</strong></td>
+                                <td>{{ current_user.username }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>{{ current_user.email }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Role:</strong></td>
+                                <td>
+                                    <span class="badge bg-{{ 'danger' if current_user.role.value == 'admin' else 'success' if current_user.role.value == 'student' else 'secondary' }}">
+                                        {{ current_user.role.value.title() }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status:</strong></td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if current_user.is_active else 'danger' }}">
+                                        {{ 'Active' if current_user.is_active else 'Inactive' }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Member Since:</strong></td>
+                                <td>{{ current_user.created_at.strftime('%B %d, %Y') }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h6>Account Permissions</h6>
+                        <div class="list-group">
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Dashboard Access</h6>
+                                    <span class="badge bg-success">✓</span>
+                                </div>
+                                <p class="mb-1 small">Basic dashboard and profile access</p>
+                            </div>
+                            
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Student Area</h6>
+                                    <span class="badge bg-{{ 'success' if current_user.can_access_student() else 'secondary' }}">
+                                        {{ '✓' if current_user.can_access_student() else '✗' }}
+                                    </span>
+                                </div>
+                                <p class="mb-1 small">Student-specific features and content</p>
+                            </div>
+                            
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Admin Panel</h6>
+                                    <span class="badge bg-{{ 'success' if current_user.can_access_admin() else 'secondary' }}">
+                                        {{ '✓' if current_user.can_access_admin() else '✗' }}
+                                    </span>
+                                </div>
+                                <p class="mb-1 small">Administrative functions and user management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <h6>Role Information</h6>
+                        {% if current_user.role.value == 'admin' %}
+                        <div class="alert alert-danger" role="alert">
+                            <strong><i class="fas fa-crown me-2"></i>Administrator</strong><br>
+                            You have full system access including user management, system configuration, and all administrative functions.
+                        </div>
+                        {% elif current_user.role.value == 'student' %}
+                        <div class="alert alert-success" role="alert">
+                            <strong><i class="fas fa-graduation-cap me-2"></i>Student</strong><br>
+                            You have access to student-specific features including course materials, assignments, and academic resources.
+                        </div>
+                        {% else %}
+                        <div class="alert alert-secondary" role="alert">
+                            <strong><i class="fas fa-user me-2"></i>Guest</strong><br>
+                            You have basic access to the system with limited features. Contact an administrator to upgrade your account.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">Security Information</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-0">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Your password is securely hashed using industry-standard encryption.
+                    All login attempts are logged for security monitoring.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
